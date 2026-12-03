@@ -23,6 +23,13 @@ function main(): void {
   if (LINE.trim().length === 0 || LINE.includes("\n") || LINE.includes("\r")) {
     throw new Error("entry must be a single non-blank line");
   }
+  // One sentence only: exactly one sentence-ending mark, and it ends the line,
+  // so no second sentence can sneak in (the judge brief allows no second
+  // sentence and no list).
+  const terminators = [...LINE].filter((c) => c === "." || c === "!" || c === "?");
+  if (terminators.length !== 1 || !/[.!?]$/.test(LINE)) {
+    throw new Error("entry must be exactly one sentence");
+  }
 
   const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
   mkdirSync(outDir, { recursive: true });
